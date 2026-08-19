@@ -1,0 +1,4 @@
+livekit-agents[openai,silero]~=1.6
+livekit-plugins-noise-cancellation~=0.3
+python-dotenv~=1.0
+aiohttp~=3.14
