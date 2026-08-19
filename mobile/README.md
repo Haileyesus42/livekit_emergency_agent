@@ -26,21 +26,22 @@ no custom native build needed. Everything here (`expo-location`,
 `expo-secure-store`) is a first-party Expo module Expo Go already bundles.
 
 The `.env.example` also documents a **dev-only credential bootstrap**
-(`EXPO_PUBLIC_DEV_USER_ID` / `EXPO_PUBLIC_DEV_WEBHOOK_SECRET`) that seeds the
-device's secure storage on first launch, matching the seeded dev user in
-`backend/db/seeds/001_dev_seed.sql`. This is a development convenience, not
-a real auth flow — see the comment in `src/services/credentials.ts` for why
-a production build must not use it.
+(`EXPO_PUBLIC_DEV_USER_ID` / `EXPO_PUBLIC_DEV_INTERNAL_EVENT_TOKEN`) that
+seeds the device's secure storage on first launch — this app has no local
+users table to seed against anymore (see `docs/INTEGRATION.md` at the repo
+root), the trigger request just needs to match
+`services/livekit-orchestrator/.env`'s `INTERNAL_EVENT_TOKEN`. This is a
+development convenience, not a real auth flow — see the comment in
+`src/services/credentials.ts` for why a production build must not use it.
 
 ## Structure
 
 ```
 src/
   config/constants.ts      API base URL
-  lib/hmac.ts               Pure HMAC signing — mirrors backend/src/middleware/verifyHmac.js exactly
   services/
-    credentials.ts           SecureStore-backed userId + signing secret
-    emergencyApi.ts           Signed POST call to the backend
+    credentials.ts           SecureStore-backed userId + internal event token
+    emergencyApi.ts           POST to the orchestrator's /dispatch, trusted-header auth
     location.ts                One-time GPS fetch at the moment SOS is pressed
   screens/HomeScreen.tsx      The whole UI: one button, one status line
   components/SosButton.tsx
