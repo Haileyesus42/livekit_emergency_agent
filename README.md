@@ -171,3 +171,7 @@ The `/dispatch` contract — request body, headers, and the exact `_send_voice()
 ## Operational limits
 
 `docs/DEPLOYMENT.md` sizes the current design against LiveKit Cloud's free tier: roughly 250–300 SOS events per month before overage, with a hard ceiling of five simultaneous calls. That document also records the plan for replacing the incumbent VAPI/Dograh voice provider and every credential the deployment needs.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
